@@ -15,6 +15,8 @@ export function CountUp({ to }: { to: number }) {
 
     let frame = 0;
     let started = false;
+    let sawHidden = false;
+
     const finish = () => {
       if (started) return;
       started = true;
@@ -32,7 +34,12 @@ export function CountUp({ to }: { to: number }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) finish();
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          sawHidden = true;
+          return;
+        }
+        if (sawHidden) finish();
       },
       { threshold: 0.15 },
     );

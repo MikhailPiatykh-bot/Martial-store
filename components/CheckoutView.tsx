@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SiteImage } from "@/components/SiteImage";
-import { formatPrice } from "@/lib/catalog";
+import { formatPrice } from "@/lib/catalog-ui";
+import { reachGoal, reachOrderSubmit } from "@/lib/metrika";
 import { site } from "@/lib/site";
 
 type Delivery = "cdek" | "pickup";
@@ -92,6 +93,13 @@ export function CheckoutView() {
   const idempotencyKey = useRef(checkoutKey());
   const [done, setDone] = useState<{ id: string; total: number } | null>(null);
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      reachGoal("checkout_open");
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (submitLock.current || submitting || cart.items.length === 0) return;
@@ -152,6 +160,7 @@ export function CheckoutView() {
         });
         return;
       }
+      reachOrderSubmit(data.id, data.total);
       setDone({ id: data.id, total: data.total });
       cart.clear();
     } catch (error) {
@@ -385,7 +394,7 @@ export function CheckoutView() {
             <div className="checkout-items">
               {cart.items.map((item) => (
                 <div className="checkout-item" key={`${item.path}-${item.variant}`}>
-                  {item.image ? <SiteImage src={item.image} alt="" width={128} height={128} sizes="56px" /> : <span className="cart-ph" />}
+                  {item.image ? <SiteImage src={item.image} alt={item.title} width={128} height={128} sizes="56px" /> : <span className="cart-ph" />}
                   <div>
                     <Link href={item.path}>{item.title}</Link>
                     <small>{item.variant || "Базовый вариант"}</small>

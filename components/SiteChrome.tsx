@@ -7,7 +7,7 @@ import { CountUp } from "@/components/CountUp";
 import { HomeBanners } from "@/components/HomeBanners";
 import { SiteImage } from "@/components/SiteImage";
 import { useCart } from "@/components/CartProvider";
-import { categories, categoryHref, formatPrice } from "@/lib/catalog";
+import { categories, categoryHref, formatPrice } from "@/lib/catalog-ui";
 import { infoLinks, legalLinks, site } from "@/lib/site";
 
 function withoutSmoothScroll(scroll: () => void) {
@@ -118,7 +118,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           width={1920}
           height={483}
           sizes="100vw"
-          priority
+          priority={showPromo}
         />
       </Link>
       <header className="header">
@@ -134,7 +134,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               }
             }}
           >
-            <SiteImage src="/brand/logo-icon.webp" alt="" width={192} height={187} sizes="56px" eager />
+            <SiteImage src="/brand/logo-icon.webp" alt="" width={192} height={187} sizes="56px" />
           </Link>
           <div className="header-social" aria-label="Мессенджеры">
             <a href={site.telegram} target="_blank" rel="noreferrer" aria-label="Telegram" title="Telegram">
@@ -191,7 +191,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <section className="stats" aria-label="О магазине в цифрах">
             <div className="wrap stats-row">
               <article className="stat-square stat-square-athletes">
-                <p className="counter"><CountUp to={1572} /></p>
+                <p className="counter"><CountUp to={site.stats.orders2026} /></p>
                 <p className="orders-copy">
                   заказов отправлено
                   <br />
@@ -199,7 +199,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 </p>
               </article>
               <article className="stat-square stat-square-clubs">
-                <p className="counter"><CountUp to={100} /></p>
+                <p className="counter"><CountUp to={site.stats.clubs} /></p>
                 <p className="clubs-copy">
                   спортивных клубов уже сотрудничают
                   <br />
@@ -276,7 +276,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 <div className="cart-list">
                   {cart.items.map((item) => (
                     <div className="cart-line" key={`${item.path}-${item.variant}`}>
-                      {item.image ? <SiteImage src={item.image} alt="" width={128} height={128} sizes="64px" /> : <span className="cart-ph" />}
+                      {item.image ? <SiteImage src={item.image} alt={item.title} width={128} height={128} sizes="64px" /> : <span className="cart-ph" />}
                       <div>
                         <Link href={item.path} onClick={() => cart.setOpen(false)}>{item.title}</Link>
                         <small>{item.variant || "Базовый вариант"}</small>

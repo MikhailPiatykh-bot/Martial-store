@@ -16,7 +16,7 @@ import {
   priceLabel,
   optionValues,
   type ProductCard,
-} from "@/lib/catalog";
+} from "@/lib/catalog-ui";
 
 function SizeOptions({
   title,
@@ -149,7 +149,7 @@ export function CatalogView({
       ) : (
         <div className="cats" style={{ marginBottom: 18 }}>
           <Link className={allImage ? "cat has-photo" : "cat"} href="/catalog" aria-current="page">
-            {allImage ? <SiteImage src={allImage} alt="" width={640} height={640} sizes="(max-width: 700px) 46vw, 220px" /> : null}
+            {allImage ? <SiteImage src={allImage} alt="Все товары для ушу" width={640} height={640} sizes="(max-width: 700px) 46vw, 220px" /> : null}
             <span>Все товары</span>
           </Link>
           {categories.map((category) => {
@@ -160,7 +160,7 @@ export function CatalogView({
                 className={image ? "cat has-photo" : "cat"}
                 href={categoryHref(category.title)}
               >
-                {image ? <SiteImage src={image} alt="" width={640} height={640} sizes="(max-width: 700px) 46vw, 220px" /> : null}
+                {image ? <SiteImage src={image} alt={`${category.title} для ушу`} width={640} height={640} sizes="(max-width: 700px) 46vw, 220px" /> : null}
                 <span>{category.title}</span>
               </Link>
             );
@@ -250,7 +250,7 @@ export function CatalogView({
               {visible.map((card, index) => (
                 <Link key={card.path} href={card.path} className="card">
                   <span className="card-media">
-                    <CardImage src={card.image} priority={index < priorityCount} />
+                    <CardImage src={card.image} alt={card.title} priority={index < priorityCount} />
                   </span>
                   <div>
                     <small>{card.categories.join(" · ")}</small>

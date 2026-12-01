@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SiteImage } from "@/components/SiteImage";
-import { bazaExcerpt, bazaPath, type BazaPost } from "@/lib/baza";
+import { bazaExcerpt, bazaPath, type BazaPost } from "@/lib/baza-ui";
 
 const filters = [
   { id: "all", label: "По умолчанию" },
@@ -46,7 +46,7 @@ export function BazaView({
             {section.posts.map((post) => (
               <Link key={post.uid} className="baza-card" href={bazaPath(post.slug)}>
                 {post.image ? (
-                  <SiteImage src={post.image} alt="" width={800} height={500} sizes="(max-width: 700px) 100vw, 360px" />
+                  <SiteImage src={post.image} alt={post.title} width={800} height={500} sizes="(max-width: 700px) 100vw, 360px" />
                 ) : (
                   <span className="baza-cover" />
                 )}

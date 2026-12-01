@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SiteImage } from "@/components/SiteImage";
-import { bazaEmbedSrc } from "@/lib/baza";
-import { COLOR_FILTER, COLOR_SWATCH, categoryHref, editionChoiceLabel, editionLabel, priceLabel, type Edition, type Product } from "@/lib/catalog";
+import { bazaEmbedSrc } from "@/lib/baza-ui";
+import { COLOR_FILTER, COLOR_SWATCH, categoryHref, editionChoiceLabel, editionLabel, priceLabel, type Edition, type Product } from "@/lib/catalog-ui";
 
 type Slide = { kind: "video" | "image"; src: string };
 
@@ -157,10 +157,10 @@ export function ProductView({ product }: { product: Product }) {
           ) : slide?.kind === "image" ? (
             <SiteImage
               src={slide.src}
-              alt={product.title}
+              alt={`${product.title} — фото ${slideIndex - videos.length + 1}`}
               width={1200}
               height={1200}
-              sizes="(max-width: 900px) 100vw, 600px"
+              sizes="(max-width: 900px) calc(100vw - 32px), 460px"
               priority={slideIndex === 0}
               draggable={false}
             />
@@ -184,7 +184,7 @@ export function ProductView({ product }: { product: Product }) {
                     <span aria-hidden="true" />
                   </span>
                 ) : (
-                  <SiteImage src={item.src} alt="" width={256} height={256} sizes="72px" />
+                  <SiteImage src={item.src} alt={`${product.title} — фото ${index - videos.length + 1}`} width={256} height={256} sizes="72px" />
                 )}
               </button>
             ))}

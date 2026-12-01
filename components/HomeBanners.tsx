@@ -22,10 +22,10 @@ type Slide = {
 };
 
 const brandLogos: BrandLogo[] = [
-  { src: "/brand/ccwushu.png", alt: "CC Wushu", width: 172, height: 140 },
-  { src: "/brand/feiyue.png", alt: "Feiyue", width: 556, height: 139 },
-  { src: "/brand/budosaga.png", alt: "Budosaga", width: 400, height: 146 },
-  { src: "/brand/wesing.png", alt: "Wesing", width: 556, height: 370 },
+  { src: "/brand/ccwushu.png", alt: "Логотип CC Wushu", width: 172, height: 140 },
+  { src: "/brand/feiyue.png", alt: "Логотип Feiyue", width: 556, height: 139 },
+  { src: "/brand/budosaga.png", alt: "Логотип Budosaga", width: 400, height: 146 },
+  { src: "/brand/wesing.png", alt: "Логотип Wesing", width: 556, height: 370 },
 ];
 
 const slides: Slide[] = [
@@ -171,20 +171,21 @@ export function HomeBanners() {
                   ) : null}
                 </div>
                 {active && item.logos ? (
-                  <div className="banner-visual logo-wall" aria-hidden="true">
+                  <div className="banner-visual logo-wall">
                     <ul>
                       {Array.from({ length: 24 }, (_, logoIndex) => {
-                        const logo = item.logos?.[logoIndex % item.logos.length];
+                        const logos = item.logos ?? [];
+                        const logo = logos[logoIndex % logos.length];
                         if (!logo) return null;
+                        const repeated = logoIndex >= logos.length;
                         return (
-                          <li key={logoIndex}>
+                          <li key={logoIndex} aria-hidden={repeated || undefined}>
                             <SiteImage
                               src={logo.src}
-                              alt=""
+                              alt={repeated ? "" : logo.alt}
                               width={logo.width}
                               height={logo.height}
-                              sizes="168px"
-                              eager={itemIndex === 0 && logoIndex < 4}
+                              sizes="(max-width: 640px) 108px, 168px"
                             />
                           </li>
                         );
@@ -215,7 +216,7 @@ export function HomeBanners() {
                       <SiteImage
                         className="banner-logo"
                         src={item.logo}
-                        alt="Логотип Профессионального Альянса Ушу и Кунгфу"
+                        alt="Официальный партнёр Профессионального Альянса Ушу и Кунгфу"
                         width={560}
                         height={560}
                         sizes="280px"
