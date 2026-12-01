@@ -9,6 +9,10 @@ export function CountUp({ to }: { to: number }) {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const visible = node.getBoundingClientRect();
+    if (visible.bottom > 0 && visible.top < window.innerHeight) return;
+
     let frame = 0;
     let started = false;
     let sawHidden = false;
@@ -16,11 +20,6 @@ export function CountUp({ to }: { to: number }) {
     const finish = () => {
       if (started) return;
       started = true;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) {
-        setValue(to);
-        return;
-      }
       setValue(0);
       const start = performance.now();
       const duration = 1800;
