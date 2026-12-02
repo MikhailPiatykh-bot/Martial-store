@@ -38,10 +38,13 @@ function clipWords(text: string, max: number) {
 }
 
 export function productSeo(product: Product) {
-  const title = `${product.title} — купить в Martial Store`;
+  const title = product.seoTitle ?? `${product.title} — купить в Martial Store`;
   const price = product.price > 0 ? `Цена ${formatPrice(product.price)}.` : "Цена по запросу.";
   const tail = `${price} Доставка СДЭК по России, шоурум в Москве.`;
-  const lead = (product.lead || product.text).replace(/\s+/g, " ").trim().replace(/[.。]+$/, "");
+  const body = (product.lead || product.text).replace(/\s+/g, " ").trim().replace(/[.。]+$/, "");
+  const lead = body.toLowerCase().includes(product.title.toLowerCase())
+    ? body
+    : [product.title, body].filter(Boolean).join(". ");
   if (!lead) return { title, description: tail };
   const full = `${lead}. ${tail}`;
   if (full.length <= 160) return { title, description: full };
