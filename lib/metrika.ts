@@ -8,6 +8,7 @@ export const METRIKA_GOALS = [
   "click_vk",
   "click_phone",
   "click_tg_channel",
+  "search",
 ] as const;
 
 export type MetrikaGoal = (typeof METRIKA_GOALS)[number];

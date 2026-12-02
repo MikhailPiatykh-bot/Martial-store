@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { ReviewsRail } from "@/components/ReviewsRail";
 import { SiteImage } from "@/components/SiteImage";
 import { categories, categoryHref, categoryImage, priceLabel } from "@/lib/catalog";
+import { site } from "@/lib/site";
 import { SALE_CATEGORY, rasprodazhaCards } from "@/lib/rasprodazha";
 import { loadYandexReviews, reviewsLabel, yandexReviewsUrl } from "@/lib/reviews";
 
@@ -17,8 +18,20 @@ export const metadata = pageMeta({
 export default async function HomePage() {
   const { reviews, total } = await loadYandexReviews();
   const sale = rasprodazhaCards();
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: "https://martial-store.ru/",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://martial-store.ru/search?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
       <section className="section advantages" id="advantages">
         <div className="wrap">
           <h2>Преимущества работы с нами</h2>
