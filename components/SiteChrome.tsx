@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { CountUp } from "@/components/CountUp";
 import { HomeBanners } from "@/components/HomeBanners";
 import { SiteImage } from "@/components/SiteImage";
+import { SiteSearch } from "@/components/SiteSearch";
 import { useCart } from "@/components/CartProvider";
 import { categories, categoryHref, formatPrice } from "@/lib/catalog-ui";
 import { infoLinks, legalLinks, site } from "@/lib/site";
@@ -177,6 +178,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </details>
             <Link href="/contacts">Контакты</Link>
           </nav>
+          <SiteSearch />
           <button className="cart-btn" type="button" onClick={() => cart.setOpen(true)}>
             Корзина <b>{cart.count}</b>
           </button>
