@@ -8,7 +8,7 @@ import { HomeBanners } from "@/components/HomeBanners";
 import { SiteImage } from "@/components/SiteImage";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useCart } from "@/components/CartProvider";
-import { categories, categoryHref, formatPrice } from "@/lib/catalog-ui";
+import { categories, categoryHref, formatPrice, popularCategoryLinks } from "@/lib/catalog-ui";
 import { infoLinks, legalLinks, site } from "@/lib/site";
 
 function withoutSmoothScroll(scroll: () => void) {
@@ -40,7 +40,7 @@ function scrollForRoute() {
   else scrollToPageStart();
 }
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+export function SiteChrome({ children, showSale }: { children: React.ReactNode; showSale: boolean }) {
   const cart = useCart();
   const pathname = usePathname();
   const router = useRouter();
@@ -159,13 +159,13 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 if ((event.target as Element).closest("a")) event.currentTarget.closest("details")!.open = false;
               }}>
                 <Link href="/catalog">Весь каталог</Link>
-                {categories.map((category) => (
+                {categories.filter((category) => category.title !== "Распродажа").map((category) => (
                   <Link key={category.uid} href={categoryHref(category.title)}>{category.title}</Link>
                 ))}
               </div>
             </details>
             <Link href="/novinki">Новинки</Link>
-            <Link href={categoryHref("Распродажа")}>Распродажа</Link>
+            {showSale ? <Link href={categoryHref("Распродажа")}>Распродажа</Link> : null}
             <details className="drop">
               <summary>Информация для клиентов</summary>
               <div className="drop-panel" onClick={(event) => {
@@ -241,6 +241,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
         </div>
+        <div className="wrap footer-popular">
+          <h3>Популярные разделы</h3>
+          <nav aria-label="Популярные разделы">
+            {popularCategoryLinks.map((link) => (
+              <Link key={link.slug} href={`/catalog/${link.slug}`}>{link.name}</Link>
+            ))}
+          </nav>
+        </div>
         <div className="wrap legal">{site.sellerShort} ОГРНИП {site.ogrnip}. ИНН {site.inn}.</div>
       </footer>
 
@@ -254,7 +262,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <nav className="mobile-nav-list">
               <Link href="/catalog" onClick={() => setMenuOpen(false)}>Каталог</Link>
               <Link href="/novinki" onClick={() => setMenuOpen(false)}>Новинки</Link>
-              <Link href={categoryHref("Распродажа")} onClick={() => setMenuOpen(false)}>Распродажа</Link>
+              {showSale ? <Link href={categoryHref("Распродажа")} onClick={() => setMenuOpen(false)}>Распродажа</Link> : null}
               {infoLinks.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</Link>
               ))}

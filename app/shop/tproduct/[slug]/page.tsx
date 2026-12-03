@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductView } from "@/components/ProductView";
+import { breadcrumbListLd, breadcrumbsForProduct } from "@/lib/category-pages";
 import { productBySlug, products } from "@/lib/catalog";
 import { publicImageSize } from "@/lib/imageSize";
-import { productSeo } from "@/lib/seo";
+import { jsonLdHtml, productSeo } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -68,9 +70,23 @@ export default async function ProductPage({
     },
   };
 
+  const crumbs = breadcrumbsForProduct(product);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbListLd(crumbs)) }} />
+      <nav className="wrap crumbs product-crumbs" aria-label="Хлебные крошки">
+        {crumbs.map((crumb, index) => {
+          const last = index === crumbs.length - 1;
+          return (
+            <span key={`${crumb.path}-${index}`} className="crumb">
+              {index > 0 ? <span className="crumb-sep" aria-hidden="true">›</span> : null}
+              {last ? <span aria-current="page">{crumb.name}</span> : <Link href={crumb.path}>{crumb.name}</Link>}
+            </span>
+          );
+        })}
+      </nav>
       <ProductView product={product} />
     </>
   );

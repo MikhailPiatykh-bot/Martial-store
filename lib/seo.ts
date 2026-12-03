@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { formatPrice, type Product } from "@/lib/catalog";
+import { site } from "@/lib/site";
 
 const shareImage = {
   url: "/brand/og-default.jpg",
@@ -7,6 +8,43 @@ const shareImage = {
   height: 630,
   alt: "Martial Store — товары для ушу",
 };
+
+export function jsonLdHtml(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function localBusinessLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportingGoodsStore",
+    "@id": "https://martial-store.ru/#store",
+    name: site.name,
+    url: "https://martial-store.ru/",
+    telephone: site.phoneHref.replace(/^tel:/, ""),
+    email: site.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.streetAddress,
+      addressLocality: site.addressLocality,
+      addressRegion: site.addressRegion,
+      postalCode: site.postalCode,
+      addressCountry: "RU",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: site.geo.latitude,
+      longitude: site.geo.longitude,
+    },
+    openingHoursSpecification: site.openingHours.map((row) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: row.days,
+      opens: row.opens,
+      closes: row.closes,
+    })),
+    image: "https://martial-store.ru/brand/og-default.jpg",
+    sameAs: [site.vkPage, site.telegramChannel, site.yandexMaps],
+  };
+}
 
 export function pageMeta(input: { title: string; description: string; path: string }): Metadata {
   return {

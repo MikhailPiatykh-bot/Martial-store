@@ -3,6 +3,7 @@ import { Manrope, Unbounded } from "next/font/google";
 import { Suspense } from "react";
 import { CartProvider } from "@/components/CartProvider";
 import { SiteChrome } from "@/components/SiteChrome";
+import { rasprodazhaCards } from "@/lib/rasprodazha";
 import { YandexMetrika } from "@/components/YandexMetrika";
 import { YandexMetrikaClicks, YandexMetrikaHit } from "@/components/YandexMetrikaTracker";
 import "./globals.css";
@@ -26,11 +27,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const showSale = rasprodazhaCards().length > 0;
   return (
     <html lang="ru" className={`${sans.variable} ${display.variable}`}>
       <body>
         <CartProvider>
-          <SiteChrome>{children}</SiteChrome>
+          <SiteChrome showSale={showSale}>{children}</SiteChrome>
         </CartProvider>
         <YandexMetrika />
         <YandexMetrikaClicks />
