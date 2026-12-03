@@ -94,11 +94,35 @@ export function categoryImage(title: string) {
   return categoryImages[title];
 }
 
+export const categorySlugByTitle: Record<string, string> = {
+  "Обувь": "obuv",
+  "Мечи": "mechi",
+  "Традиционное оружие": "tradicionnoe-oruzhie",
+  "Аксессуары": "aksessuary",
+  "Саньда": "sanda",
+  "Ковры/помосты/львы": "kovry-pomosty-lvy",
+  "Ифу и одежда": "ifu",
+  "Чехлы": "chehly",
+  "Палки и копья": "palki-i-kopya",
+  "Шуайцзяо": "shuaytszyao",
+  "Дуаньбин": "duanbin",
+  "Распродажа": "rasprodazha",
+};
+
+export const popularCategoryLinks = [
+  { slug: "mechi-tszyan", name: "Мечи цзянь" },
+  { slug: "mechi-dao", name: "Мечи дао и нань дао" },
+  { slug: "mechi-guidin", name: "Гуйдин — соревновательные мечи" },
+  { slug: "obuv-feiyue", name: "Кеды Feiyue" },
+  { slug: "ifu", name: "Ифу и одежда" },
+  { slug: "kisti-dlya-tszyan", name: "Кисти для цзянь" },
+  { slug: "chehly", name: "Чехлы" },
+  { slug: "sanda", name: "Саньда" },
+] as const;
+
 export function categoryHref(title: string) {
-  const params = new URLSearchParams();
-  params.set(FILTER_KEY, title);
-  params.set("tfc_div", ":::");
-  return `/catalog?${params.toString()}`;
+  const slug = categorySlugByTitle[title];
+  return slug ? `/catalog/${slug}` : "/catalog";
 }
 
 export function categoryFromParams(

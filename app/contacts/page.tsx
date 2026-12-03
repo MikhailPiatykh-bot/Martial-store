@@ -1,4 +1,4 @@
-import { pageMeta } from "@/lib/seo";
+import { jsonLdHtml, localBusinessLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -10,7 +10,9 @@ export const metadata = pageMeta({
 
 export default function ContactsPage() {
   return (
-    <section className="section" id="contacts">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(localBusinessLd()) }} />
+      <section className="section" id="contacts">
       <div className="wrap split">
         <div>
           <h1>Контакты</h1>
@@ -41,6 +43,7 @@ export default function ContactsPage() {
           />
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CardImage } from "@/components/CardImage";
-import { pageMeta } from "@/lib/seo";
+import { jsonLdHtml, localBusinessLd, pageMeta } from "@/lib/seo";
 import { ReviewsRail } from "@/components/ReviewsRail";
 import { SiteImage } from "@/components/SiteImage";
 import { categories, categoryHref, categoryImage, priceLabel } from "@/lib/catalog";
@@ -32,9 +32,11 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(localBusinessLd()) }} />
       <section className="section advantages" id="advantages">
         <div className="wrap">
-          <h2>Преимущества работы с нами</h2>
+          <h1>Интернет-магазин инвентаря для ушу</h1>
+          <p className="advantages-sub">Преимущества работы с нами</p>
           <ul className="advantages-list">
             <li>Всё в наличии на складе</li>
             <li>Работаем по безналу</li>

@@ -123,7 +123,7 @@ export function HomeBanners() {
                 <div className="banner-copy">
                   {item.kicker ? <p className="banner-kicker">{item.kicker}</p> : null}
                   {itemIndex === 0 ? (
-                    <h1 className="banner-title">
+                    <p className="banner-title">
                       {titleLines.map((line, lineIndex) => (
                         <Fragment key={line}>
                           {lineIndex > 0 ? <br /> : null}
@@ -131,7 +131,7 @@ export function HomeBanners() {
                         </Fragment>
                       ))}
                       {item.accent ? <><br /><span>{item.accent}</span></> : null}
-                    </h1>
+                    </p>
                   ) : item.logo ? (
                     <h2 className="banner-title banner-title-pak">
                       <span className="pak-desk">Официальный партнер «Профессиональный Альянс Ушу и Кунгфу»</span>

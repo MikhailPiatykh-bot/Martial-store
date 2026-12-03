@@ -65,18 +65,30 @@ function toggleValue(list: string[], value: string) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }
 
+export type CatalogLink = { name: string; href: string; current?: boolean };
+
 export function CatalogView({
   title,
   cards,
   activeCategory,
   kicker = "Каталог",
   showCategories = true,
+  intro,
+  breadcrumbs,
+  subpages,
+  emptyText,
+  emptyLinks,
 }: {
   title: string;
   cards: ProductCard[];
   activeCategory: string | null;
   kicker?: string;
   showCategories?: boolean;
+  intro?: string;
+  breadcrumbs?: CatalogLink[];
+  subpages?: CatalogLink[];
+  emptyText?: string;
+  emptyLinks?: CatalogLink[];
 }) {
   const colors = useMemo(() => optionValues(cards, COLOR_FILTER), [cards]);
   const clothes = useMemo(() => optionValues(cards, CLOTHES_FILTER), [cards]);
@@ -129,11 +141,33 @@ export function CatalogView({
 
   return (
     <div className="wrap">
-        <div className="page-title catalog-head">
-        <p className="kicker">{kicker}</p>
+      {breadcrumbs?.length ? (
+        <nav className="crumbs" aria-label="Хлебные крошки">
+          {breadcrumbs.map((crumb, index) => {
+            const last = index === breadcrumbs.length - 1;
+            return (
+              <span key={`${crumb.href}-${crumb.name}`} className="crumb">
+                {index > 0 ? <span className="crumb-sep" aria-hidden="true">›</span> : null}
+                {last ? <span aria-current="page">{crumb.name}</span> : <Link href={crumb.href}>{crumb.name}</Link>}
+              </span>
+            );
+          })}
+        </nav>
+      ) : null}
+      <div className="page-title catalog-head">
+        {breadcrumbs?.length ? null : <p className="kicker">{kicker}</p>}
         <h1>{title}</h1>
       </div>
-      {!showCategories ? null : activeCategory ? (
+      {intro ? <p className="catalog-intro">{intro}</p> : null}
+      {subpages?.length ? (
+        <nav className="cat-links" aria-label="Подразделы">
+          {subpages.map((chip) => (
+            <Link key={chip.href} href={chip.href} aria-current={chip.current ? "page" : undefined}>
+              {chip.name}
+            </Link>
+          ))}
+        </nav>
+      ) : !showCategories ? null : activeCategory ? (
         <nav className="cat-links" aria-label="Разделы">
           <Link href="/catalog">Все</Link>
           {categories.map((category) => (
@@ -242,7 +276,16 @@ export function CatalogView({
             </div>
           ) : null}
           {cards.length === 0 ? (
-            <p>В этом разделе пока нет товаров.</p>
+            <div className="catalog-empty">
+              <p>{emptyText ?? "В этом разделе пока нет товаров."}</p>
+              {emptyLinks?.length ? (
+                <nav className="cat-links" aria-label="Разделы каталога">
+                  {emptyLinks.map((link) => (
+                    <Link key={link.href} href={link.href}>{link.name}</Link>
+                  ))}
+                </nav>
+              ) : null}
+            </div>
           ) : visible.length === 0 ? (
             <p>В этом разделе ничего не нашлось. Измените фильтры или сбросьте поиск.</p>
           ) : (

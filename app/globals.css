@@ -603,6 +603,15 @@ h1, h2, h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500;
   text-decoration: none;
 }
 .advantages { text-align: center; }
+.advantages h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 8px;
+}
+.advantages-sub {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 18px;
+}
 .advantages h2 { margin-bottom: 22px; }
 .advantages-list {
   list-style: none;
@@ -728,6 +737,29 @@ h1, h2, h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500;
   line-height: 1.35;
 }
 .cat-links a[aria-current="page"] { color: var(--red-hot); }
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 22px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--red-hot); }
+.crumbs [aria-current="page"] { color: var(--ink); }
+.crumb-sep { margin: 0 6px; }
+.crumbs + .page-title { padding-top: 12px; }
+.catalog-intro {
+  max-width: 76ch;
+  margin: 2px 0 18px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.catalog-empty { display: grid; gap: 8px; }
+.catalog-empty .cat-links { justify-content: flex-start; margin-top: 4px; }
+.product-crumbs + .product { padding-top: 16px; }
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1105,7 +1137,17 @@ select.field, .field {
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
 .footer h3 { margin-bottom: 10px; font-size: 16px; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.legal { margin-top: 24px; color: var(--muted); font-size: 13px; }
+.footer-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-top: 18px;
+}
+.footer-popular h3 { margin: 0; font-size: 16px; }
+.footer-popular nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.footer-popular a { font-size: 15px; }
+.legal { margin-top: 18px; color: var(--muted); font-size: 13px; }
 
 .drawer-back {
   position: fixed;
