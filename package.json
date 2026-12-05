@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/build-search-index.mjs",
-    "prebuild": "node scripts/build-search-index.mjs && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-search.ts",
+    "prebuild": "node scripts/build-search-index.mjs && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-search.ts && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-yandex-reviews.ts",
+    "test:reviews": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-yandex-reviews.ts",
     "build": "next build",
     "start": "next start"
   },
