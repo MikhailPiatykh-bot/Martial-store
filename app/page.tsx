@@ -6,7 +6,7 @@ import { SiteImage } from "@/components/SiteImage";
 import { categories, categoryHref, categoryImage, priceLabel } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { SALE_CATEGORY, rasprodazhaCards } from "@/lib/rasprodazha";
-import { loadYandexReviews, reviewsLabel, yandexReviewsUrl } from "@/lib/reviews";
+import { formatYandexRating, loadYandexReviews, reviewsLabel, yandexReviewsUrl } from "@/lib/reviews";
 
 export const metadata = pageMeta({
   path: "/",
@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 });
 
 export default async function HomePage() {
-  const { reviews, total } = await loadYandexReviews();
+  const { reviews, total, rating } = await loadYandexReviews();
   const sale = rasprodazhaCards();
   const websiteLd = {
     "@context": "https://schema.org",
@@ -99,7 +99,14 @@ export default async function HomePage() {
           <h2>Отзывы</h2>
           <p className="reviews-lead">
             <a href={yandexReviewsUrl} target="_blank" rel="noreferrer">
-              Яндекс Карты · {total} {reviewsLabel(total)}
+              {"Яндекс Карты"}
+              {typeof rating === "number" ? (
+                <>
+                  {" · "}
+                  <span aria-label={`Оценка ${formatYandexRating(rating)} из 5`}>{formatYandexRating(rating)}</span>
+                </>
+              ) : null}
+              {` · ${total} ${reviewsLabel(total)}`}
             </a>
           </p>
           <ReviewsRail>

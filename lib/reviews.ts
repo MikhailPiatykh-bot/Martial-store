@@ -1,13 +1,23 @@
 import savedFile from "@/data/yandex-reviews.json";
-import { parseYandexReviewsHtml, type Review } from "@/lib/yandexReviewsParse";
+import {
+  applyConfirmedWidget,
+  formatYandexRating,
+  parseYandexReviewsHtml,
+  parseYandexWidgetHtml,
+  pickYandexSnapshot,
+  readYandexSnapshot,
+  reviewsLabel,
+  yandexFetchHeaders,
+  yandexWidgetPage,
+  type Review,
+  type YandexSnapshot,
+} from "@/lib/yandexReviewsParse";
 
 export type { Review };
-export { parseYandexReviewsHtml };
+export { formatYandexRating, parseYandexReviewsHtml, reviewsLabel };
 
 export const yandexReviewsUrl =
   "https://yandex.ru/maps/org/tovary_i_ekipirovka_dlya_ushu_i_kungfu/96913793575/reviews/";
-
-const yandexReviewsPage = "https://yandex.ru/maps/org/96913793575/reviews/";
 
 export const reviews: Review[] = [
   {
@@ -201,60 +211,49 @@ export const reviews: Review[] = [
   },
 ];
 
-export function reviewsLabel(count: number) {
-  const last = count % 10;
-  const lastTwo = count % 100;
-  if (last === 1 && lastTwo !== 11) return "отзыв";
-  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return "отзыва";
-  return "отзывов";
-}
-
 const savedReviewsUrl =
   "https://raw.githubusercontent.com/MikhailPiatykh-bot/Martial-store/main/data/yandex-reviews.json";
 
-function savedReviews(value: unknown) {
-  if (!value || typeof value !== "object") return null;
-  const record = value as { reviews?: Review[]; total?: number };
-  if (!Array.isArray(record.reviews)) return null;
-  const list = record.reviews.filter(
-    (item) => item?.source === "Яндекс Карты" && item.name && item.text && item.rating >= 1 && item.rating <= 5,
-  );
-  if (!list.length) return null;
-  const total = typeof record.total === "number" && record.total > 0 ? record.total : list.length;
-  return { reviews: list, total };
+const revalidateSeconds = 1800;
+
+const bundled = readYandexSnapshot(savedFile);
+
+async function loadRemoteSnapshot() {
+  try {
+    const response = await fetch(savedReviewsUrl, {
+      signal: AbortSignal.timeout(8000),
+      next: { revalidate: revalidateSeconds },
+    });
+    if (!response.ok) return null;
+    return readYandexSnapshot(await response.json());
+  } catch {
+    return null;
+  }
+}
+
+async function loadWidget() {
+  try {
+    const response = await fetch(yandexWidgetPage, {
+      headers: yandexFetchHeaders,
+      signal: AbortSignal.timeout(4000),
+      next: { revalidate: revalidateSeconds },
+    });
+    if (!response.ok) return null;
+    return parseYandexWidgetHtml(await response.text());
+  } catch {
+    // The shop server often gets no answer from Yandex. The saved snapshot is used instead.
+    return null;
+  }
+}
+
+function fallbackSnapshot(): YandexSnapshot {
+  return { reviews, total: reviews.length };
 }
 
 export async function loadYandexReviews() {
-  try {
-    const response = await fetch(yandexReviewsPage, {
-      headers: {
-        "Accept-Language": "ru-RU,ru;q=0.9",
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-      },
-      signal: AbortSignal.timeout(12000),
-      next: { revalidate: 1800 },
-    });
-    if (response.ok) {
-      const parsed = parseYandexReviewsHtml(await response.text());
-      if (parsed) return parsed;
-    }
-  } catch {
-    // The shop server often gets no answer from Yandex. The saved snapshot is used instead.
-  }
-
-  try {
-    const response = await fetch(savedReviewsUrl, {
-      signal: AbortSignal.timeout(12000),
-      next: { revalidate: 1800 },
-    });
-    if (response.ok) {
-      const saved = savedReviews(await response.json());
-      if (saved) return saved;
-    }
-  } catch {
-    // Use the snapshot bundled with this version of the site.
-  }
-
-  return savedReviews(savedFile) ?? { reviews, total: reviews.length };
+  const [remote, widget] = await Promise.all([loadRemoteSnapshot(), loadWidget()]);
+  // The committed snapshot is the number every request shares. A confirmed widget
+  // may raise it, and a lower or unconfirmed parse never replaces it.
+  const snapshot = pickYandexSnapshot(remote, bundled) ?? fallbackSnapshot();
+  return applyConfirmedWidget(snapshot, widget);
 }
