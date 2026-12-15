@@ -8,7 +8,8 @@ import { HomeBanners } from "@/components/HomeBanners";
 import { SiteImage } from "@/components/SiteImage";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useCart } from "@/components/CartProvider";
-import { categories, categoryHref, formatPrice, popularCategoryLinks } from "@/lib/catalog-ui";
+import { categoryHref, formatPrice, popularCategoryLinks } from "@/lib/catalog-ui";
+import { disciplineHref, disciplines } from "@/lib/disciplines";
 import { infoLinks, legalLinks, site } from "@/lib/site";
 
 function withoutSmoothScroll(scroll: () => void) {
@@ -154,13 +155,12 @@ export function SiteChrome({ children, showSale }: { children: React.ReactNode; 
           <nav className="nav" aria-label="Основное меню">
             <Link href="/about">О нас</Link>
             <details className="drop">
-              <summary>Каталог</summary>
+              <summary>Разделы</summary>
               <div className="drop-panel" onClick={(event) => {
                 if ((event.target as Element).closest("a")) event.currentTarget.closest("details")!.open = false;
               }}>
-                <Link href="/catalog">Весь каталог</Link>
-                {categories.filter((category) => category.title !== "Распродажа").map((category) => (
-                  <Link key={category.uid} href={categoryHref(category.title)}>{category.title}</Link>
+                {disciplines.map((discipline) => (
+                  <Link key={discipline.slug} href={disciplineHref(discipline.slug)}>{discipline.title}</Link>
                 ))}
               </div>
             </details>
@@ -260,7 +260,9 @@ export function SiteChrome({ children, showSale }: { children: React.ReactNode; 
               <button className="btn light" type="button" onClick={() => setMenuOpen(false)}>Закрыть</button>
             </header>
             <nav className="mobile-nav-list">
-              <Link href="/catalog" onClick={() => setMenuOpen(false)}>Каталог</Link>
+              {disciplines.map((discipline) => (
+                <Link key={discipline.slug} href={disciplineHref(discipline.slug)} onClick={() => setMenuOpen(false)}>{discipline.title}</Link>
+              ))}
               <Link href="/novinki" onClick={() => setMenuOpen(false)}>Новинки</Link>
               {showSale ? <Link href={categoryHref("Распродажа")} onClick={() => setMenuOpen(false)}>Распродажа</Link> : null}
               {infoLinks.map((link) => (

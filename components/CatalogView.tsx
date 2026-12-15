@@ -13,6 +13,7 @@ import {
   categories,
   categoryHref,
   categoryImage,
+  storeCategories,
   priceLabel,
   optionValues,
   type ProductCard,
@@ -155,7 +156,7 @@ export function CatalogView({
         </nav>
       ) : null}
       <div className="page-title catalog-head">
-        {breadcrumbs?.length ? null : <p className="kicker">{kicker}</p>}
+        {breadcrumbs?.length || !kicker ? null : <p className="kicker">{kicker}</p>}
         <h1>{title}</h1>
       </div>
       {intro ? <p className="catalog-intro">{intro}</p> : null}
@@ -296,7 +297,7 @@ export function CatalogView({
                     <CardImage src={card.image} alt={card.title} priority={index < priorityCount} />
                   </span>
                   <div>
-                    <small>{card.categories.join(" · ")}</small>
+                    <small>{storeCategories(card.categories).join(" · ")}</small>
                     <strong>{card.title}</strong>
                     <span>{priceLabel(card.price)}</span>
                   </div>

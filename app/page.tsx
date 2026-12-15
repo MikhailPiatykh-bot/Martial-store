@@ -3,7 +3,8 @@ import { CardImage } from "@/components/CardImage";
 import { jsonLdHtml, localBusinessLd, pageMeta } from "@/lib/seo";
 import { ReviewsRail } from "@/components/ReviewsRail";
 import { SiteImage } from "@/components/SiteImage";
-import { categories, categoryHref, categoryImage, priceLabel } from "@/lib/catalog";
+import { categoryHref, priceLabel } from "@/lib/catalog";
+import { disciplineHref, disciplines } from "@/lib/disciplines";
 import { site } from "@/lib/site";
 import { SALE_CATEGORY, rasprodazhaCards } from "@/lib/rasprodazha";
 import { formatYandexRating, loadYandexReviews, reviewsLabel, yandexReviewsUrl } from "@/lib/reviews";
@@ -77,19 +78,22 @@ export default async function HomePage() {
       </section>
       ) : null}
 
-      <section className="section">
+      <section className="section disciplines-section">
         <div className="wrap">
-          <h2>Витрина</h2>
-          <div className="cats">
-            {categories.map((category) => {
-              const image = categoryImage(category.title);
-              return (
-                <Link key={category.uid} className={image ? "cat has-photo" : "cat"} href={categoryHref(category.title)}>
-                  {image ? <SiteImage src={image} alt={`${category.title} для ушу`} width={640} height={640} sizes="(max-width: 700px) 46vw, 220px" /> : null}
-                  <span>{category.title}</span>
-                </Link>
-              );
-            })}
+          <div className="disciplines">
+            {disciplines.map((discipline, index) => (
+              <Link key={discipline.slug} className="discipline" href={disciplineHref(discipline.slug)}>
+                <SiteImage
+                  src={discipline.image}
+                  alt={discipline.title}
+                  width={800}
+                  height={800}
+                  sizes="(max-width: 700px) 92vw, 30vw"
+                  priority={index === 0}
+                />
+                <span>{discipline.title}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
