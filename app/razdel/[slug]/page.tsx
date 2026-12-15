@@ -49,6 +49,7 @@ export default async function DisciplinePage({
         cards={cards}
         activeCategory={discipline.categoryTitle}
         showCategories={false}
+        showFilters={false}
       />
     );
   }
