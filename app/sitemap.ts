@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { bazaPath, bazaPosts } from "@/lib/baza";
 import { categoryPages, isIndexable } from "@/lib/category-pages";
 import { products } from "@/lib/catalog";
+import { disciplineHref, disciplines } from "@/lib/disciplines";
 
 const staticPaths = [
   "/",
@@ -25,6 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPaths.map((path) => ({
       url: `https://martial-store.ru${path === "/" ? "" : path}`,
+      lastModified: now,
+    })),
+    ...disciplines.map((discipline) => ({
+      url: `https://martial-store.ru${disciplineHref(discipline.slug)}`,
       lastModified: now,
     })),
     ...categoryPages.filter((page) => isIndexable(page)).map((page) => ({

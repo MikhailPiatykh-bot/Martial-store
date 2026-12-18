@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SiteImage } from "@/components/SiteImage";
 import { bazaEmbedSrc } from "@/lib/baza-ui";
-import { COLOR_FILTER, COLOR_SWATCH, categoryHref, editionChoiceLabel, editionLabel, priceLabel, type Edition, type Product } from "@/lib/catalog-ui";
+import { COLOR_FILTER, COLOR_SWATCH, categoryHref, editionChoiceLabel, editionLabel, priceLabel, storeCategories, type Edition, type Product } from "@/lib/catalog-ui";
 
 type Slide = { kind: "video" | "image"; src: string };
 
@@ -192,7 +192,7 @@ export function ProductView({ product }: { product: Product }) {
         )}
       </div>
       <div className="buy">
-        <p className="kicker">{product.categories.join(" · ") || "Каталог"}</p>
+        <p className="kicker">{storeCategories(product.categories).join(" · ") || "Каталог"}</p>
         <h1>{product.title}</h1>
         {product.lead ? <p className="lede">{product.lead}</p> : null}
         <div className="price">{priceLabel(price)}</div>
@@ -239,7 +239,7 @@ export function ProductView({ product }: { product: Product }) {
           <p>Этот товар пока нельзя заказать на сайте. Напишите нам, чтобы уточнить цену.</p>
         )}
         <div>
-          {product.categories.map((category) => (
+          {storeCategories(product.categories).map((category) => (
             <Link key={category} href={categoryHref(category)}>{category}</Link>
           ))}
         </div>

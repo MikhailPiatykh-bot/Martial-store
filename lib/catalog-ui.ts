@@ -120,7 +120,17 @@ export const popularCategoryLinks = [
   { slug: "sanda", name: "Саньда" },
 ] as const;
 
+const storeCategoryTitles = new Set(categories.map((category) => category.title));
+
+export function storeCategories(titles: string[]) {
+  const known = titles.filter((title) => storeCategoryTitles.has(title));
+  return known.length ? known : titles;
+}
+
 export function categoryHref(title: string) {
+  if (title === "Тайцзи и цигун") return "/razdel/taiczi-i-cigun";
+  if (title === "Каратэ") return "/razdel/karate";
+  if (title === "Тхэквондо") return "/razdel/thekvondo";
   const slug = categorySlugByTitle[title];
   return slug ? `/catalog/${slug}` : "/catalog";
 }
