@@ -642,6 +642,39 @@ h1, h2, h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500;
 }
 .panel h2 { font-size: 32px; margin-bottom: 12px; }
 [id] { scroll-margin-top: 96px; }
+.disciplines {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 18px;
+}
+.discipline {
+  display: grid;
+  gap: 14px;
+  color: white;
+  text-decoration: none;
+}
+.discipline img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #120605;
+}
+.discipline span {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(18px, 1.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.discipline span::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 8px;
+  background: var(--red-hot);
+}
 .cats {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -1261,6 +1294,8 @@ select.field, .field {
 @media (max-width: 980px) {
   .baza-grid { grid-template-columns: repeat(2, 1fr); }
   .cats { grid-template-columns: repeat(2, 1fr); }
+  .disciplines { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+  .discipline span { font-size: 16px; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .split, .product, .footer-grid { grid-template-columns: 1fr; }
   .nav { display: none; }
